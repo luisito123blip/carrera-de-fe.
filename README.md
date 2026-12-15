@@ -15,3 +15,7 @@ Abre `index.html` en el navegador (necesita internet para cargar three.js).
 
 Controles: ← → carril y giros · ↑ saltar · ↓ deslizarse · E carro de fuego · P pausa.
 En celular: desliza el dedo.
+
+## Instalar como app
+
+Activa GitHub Pages (Settings → Pages → rama `main`, carpeta `/ (root)`), abre el enlace en el celular y elige **«Instalar app»** o **«Agregar a la pantalla de inicio»**. Después de abrirla una vez funciona sin internet.

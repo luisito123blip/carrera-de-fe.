@@ -4,6 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Carrera de Fe</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1b130c">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Carrera de Fe">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" href="icons/icon-192.png">
 <meta name="claude:search" content="Juego de carrera infinita en 3D realista con tema bíblico, estilo endless runner: corres sobre un antiguo camino de piedra entre precipicios desde Egipto, el Mar Rojo abierto, el monte Sinaí y el río Jordán hasta Jericó y Jerusalén, perseguido por soldados del faraón. Saltas, te deslizas, cambias de carril y giras en los cruces, recoges monedas, llenas el medidor del carro de fuego y respondes preguntas de la Biblia para revivir. Juego cristiano de aventura.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -838,5 +845,6 @@ function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,(now-last
 })();
 }
 </script>
+<script>if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
 </body>
 </html>

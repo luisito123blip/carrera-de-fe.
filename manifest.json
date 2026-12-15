@@ -1,0 +1,16 @@
+{
+  "name": "Carrera de Fe",
+  "short_name": "Carrera de Fe",
+  "description": "Juego bíblico de carreras en 3D: de Egipto a Jerusalén.",
+  "lang": "es",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "any",
+  "background_color": "#1b130c",
+  "theme_color": "#1b130c",
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}
