@@ -19,7 +19,7 @@
 :root{--gold:#f2c14e;--gold2:#c98a1e;--dark:#1b130c;--ink:#f6e7c6;--card:rgba(28,19,11,.86)}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;height:100%;overflow:hidden;background:#20160d;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;font:16px/1.45 Nunito,system-ui,sans-serif;color:var(--ink)}
-#c{position:fixed;inset:0;width:100%;height:100%;display:block}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;filter:saturate(1.28) contrast(1.08)}
 .screen{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:16px;z-index:5}
 .hidden{display:none!important}
 .card{background:var(--card);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:2px solid var(--gold2);border-radius:18px;padding:22px 22px 18px;max-width:430px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.55),inset 0 0 0 1px rgba(242,193,78,.25);text-align:center;max-height:calc(100% - 8px);overflow:auto}
@@ -91,6 +91,13 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 #loading .bar i{display:block;height:100%;width:0;background:var(--gold)}
 #loading span{color:#cdb68a;font-weight:800}
 @media (prefers-reduced-motion:reduce){#banner,#hint{transition:none}#meter.full{animation:none}}
+
+.tr{background:linear-gradient(160deg,#6b6457,#3c372f 55%,#2a2620);border:3px solid #1d1a15;border-radius:14px 4px 4px 14px;padding:6px 14px 8px 18px;box-shadow:inset 0 2px 0 rgba(255,255,255,.18),inset 0 -3px 0 rgba(0,0,0,.35),0 6px 14px rgba(0,0,0,.45);min-width:120px}
+.tr::before{content:'';position:absolute;left:-9px;top:12px;width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#9dffb0,#25a046 55%,#0d4a1e);box-shadow:0 0 8px rgba(80,255,120,.6),0 0 0 2px #1d1a15}
+#score{font:italic 900 34px/1 Cinzel,serif;background:linear-gradient(#fff3b8,#f2c14e 55%,#c08418);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 rgba(0,0,0,.75))}
+.tr .line b{color:#ffe08a;font-style:italic}
+.ib{background:linear-gradient(160deg,#6b6457,#2f2a24);border-color:#1d1a15;box-shadow:inset 0 2px 0 rgba(255,255,255,.16),0 4px 10px rgba(0,0,0,.45);color:#ffd45e}
+#meter{background:radial-gradient(circle at 40% 35%,#6b6457,#2a2620);box-shadow:0 0 0 3px #1d1a15,0 6px 14px rgba(0,0,0,.45)}
 </style>
 </head>
 <body>
@@ -185,13 +192,13 @@ const CHARS=[
 const SOLDIER={robe:0xefe8d6,robe2:0x2b4c9b,skin:0x7e5640,hair:0x111111,head:'nemes',item:'spear',kilt:true};
 
 const BIOMES=[
- {name:'Egipto',verse:'«Deja ir a mi pueblo.» — Éxodo 5:1',top:0x2a6fc9,hor:0xf6d3a0,bot:0xa87a4c,sun:0xffd6a0,sunI:2.1,fog:.0065,stone:[214,178,128],moss:0,mossC:[90,100,50],rock:[205,160,105],cap:[222,190,135],deco:'egypt',sd:[-.45,.42,-.78],cave:.3,boat:.25,caveName:'Tumbas de Egipto',caveVerse:'«…y lo pusieron en un ataúd en Egipto.» — Génesis 50:26',boatName:'El río Nilo',boatVerse:'«…lo puso en un carrizal a la orilla del río.» — Éxodo 2:3'},
- {name:'El Mar Rojo',verse:'«Jehová peleará por vosotros.» — Éxodo 14:14',top:0x2f7fc8,hor:0xc4e4f0,bot:0x1d5a80,sun:0xffffff,sunI:1.9,fog:.009,stone:[178,168,148],moss:.45,mossC:[60,90,70],rock:[120,130,125],cap:[200,185,150],deco:'sea',sd:[.4,.55,-.7]},
- {name:'Monte Sinaí',verse:'«Yo soy Jehová tu Dios.» — Éxodo 20:2',top:0x23284a,hor:0xe0895a,bot:0x3a2018,sun:0xff9a5c,sunI:1.8,fog:.0095,stone:[168,112,86],moss:0,mossC:[80,70,40],rock:[150,82,58],cap:[130,74,50],deco:'sinai',sd:[-.6,.22,-.76],cave:.5,caveName:'Cueva de Horeb',caveVerse:'«Y allí se metió en una cueva, donde pasó la noche.» — 1 Reyes 19:9'},
- {name:'El río Jordán',verse:'«Israel pasó en seco por en medio del Jordán.» — Josué 3:17',top:0x4f9ad8,hor:0xd6ead2,bot:0x2f4a2a,sun:0xfff0cc,sunI:1.9,fog:.0105,stone:[150,148,132],moss:.95,mossC:[70,105,40],rock:[118,114,98],cap:[78,112,48],deco:'jordan',sd:[.3,.6,-.75],boat:.5,boatName:'En barca por el Jordán',boatVerse:'«Entonces Jesús vino de Galilea a Juan al Jordán.» — Mateo 3:13'},
- {name:'Mar de Galilea',verse:'«Pasemos al otro lado del lago.» — Lucas 8:22',top:0x3a8ce0,hor:0xd6ecf4,bot:0x2a6a8a,sun:0xfff4dc,sunI:2,fog:.0062,stone:[170,160,140],moss:.3,mossC:[70,100,50],rock:[112,106,96],cap:[92,128,58],deco:'galilee',sd:[.35,.5,-.78],boatAll:true},
- {name:'Jericó',verse:'«Gritad, porque Jehová os ha entregado la ciudad.» — Josué 6:16',top:0x5590c8,hor:0xf2dcb0,bot:0x7a5a38,sun:0xffe0b0,sunI:2,fog:.0085,stone:[192,152,108],moss:.12,mossC:[90,100,50],rock:[180,140,95],cap:[200,165,110],deco:'jericho',sd:[-.5,.45,-.74],cave:.25,caveName:'Cueva de Maceda',caveVerse:'«…y se escondieron en una cueva en Maceda.» — Josué 10:16'},
- {name:'Jerusalén',verse:'«Pedid por la paz de Jerusalén.» — Salmo 122:6',top:0x4a92d8,hor:0xe4eef2,bot:0x5e6c4a,sun:0xffffff,sunI:1.9,fog:.008,stone:[226,214,188],moss:.3,mossC:[90,105,55],rock:[200,190,165],cap:[140,145,90],deco:'jerusalem',sd:[.5,.5,-.7]}];
+ {name:'Egipto',verse:'«Deja ir a mi pueblo.» — Éxodo 5:1',top:0x3a78d0,hor:0xffc48a,bot:0xa87a4c,sun:0xffc890,sunI:2.1,fog:0.004,stone:[214,178,128],moss:0,mossC:[90,100,50],rock:[205,160,105],cap:[222,190,135],deco:'egypt',grassC:[200,160,70],sd:[-.45,.42,-.78],cave:.3,boat:.25,caveName:'Tumbas de Egipto',caveVerse:'«…y lo pusieron en un ataúd en Egipto.» — Génesis 50:26',boatName:'El río Nilo',boatVerse:'«…lo puso en un carrizal a la orilla del río.» — Éxodo 2:3'},
+ {name:'El Mar Rojo',verse:'«Jehová peleará por vosotros.» — Éxodo 14:14',top:0x2f7fc8,hor:0xc4e4f0,bot:0x1d5a80,sun:0xffffff,sunI:1.9,fog:0.0056,stone:[178,168,148],moss:.45,mossC:[60,90,70],rock:[120,130,125],cap:[200,185,150],deco:'sea',grassC:[160,165,85],sd:[.4,.55,-.7]},
+ {name:'Monte Sinaí',verse:'«Yo soy Jehová tu Dios.» — Éxodo 20:2',top:0x23284a,hor:0xe0895a,bot:0x3a2018,sun:0xff9a5c,sunI:1.8,fog:0.0059,stone:[168,112,86],moss:0,mossC:[80,70,40],rock:[150,82,58],cap:[130,74,50],deco:'sinai',grassC:[180,135,60],sd:[-.6,.22,-.76],cave:.5,caveName:'Cueva de Horeb',caveVerse:'«Y allí se metió en una cueva, donde pasó la noche.» — 1 Reyes 19:9'},
+ {name:'El río Jordán',verse:'«Israel pasó en seco por en medio del Jordán.» — Josué 3:17',top:0x4f9ad8,hor:0xd6ead2,bot:0x2f4a2a,sun:0xfff0cc,sunI:1.9,fog:0.0065,stone:[150,148,132],moss:.95,mossC:[70,105,40],rock:[118,114,98],cap:[78,112,48],deco:'jordan',grassC:[120,150,52],sd:[.3,.6,-.75],boat:.5,boatName:'En barca por el Jordán',boatVerse:'«Entonces Jesús vino de Galilea a Juan al Jordán.» — Mateo 3:13'},
+ {name:'Mar de Galilea',verse:'«Pasemos al otro lado del lago.» — Lucas 8:22',top:0x3a8ce0,hor:0xd6ecf4,bot:0x2a6a8a,sun:0xfff4dc,sunI:2,fog:0.0038,stone:[170,160,140],moss:.3,mossC:[70,100,50],rock:[112,106,96],cap:[92,128,58],deco:'galilee',grassC:[140,160,64],sd:[.35,.5,-.78],boatAll:true},
+ {name:'Jericó',verse:'«Gritad, porque Jehová os ha entregado la ciudad.» — Josué 6:16',top:0x5590c8,hor:0xf2dcb0,bot:0x7a5a38,sun:0xffe0b0,sunI:2,fog:0.0053,stone:[192,152,108],moss:.12,mossC:[90,100,50],rock:[180,140,95],cap:[200,165,110],deco:'jericho',grassC:[196,162,72],sd:[-.5,.45,-.74],cave:.25,caveName:'Cueva de Maceda',caveVerse:'«…y se escondieron en una cueva en Maceda.» — Josué 10:16'},
+ {name:'Jerusalén',verse:'«Pedid por la paz de Jerusalén.» — Salmo 122:6',top:0x4a92d8,hor:0xe4eef2,bot:0x5e6c4a,sun:0xffffff,sunI:1.9,fog:0.005,stone:[226,214,188],moss:.3,mossC:[90,105,55],rock:[200,190,165],cap:[140,145,90],deco:'jerusalem',grassC:[160,158,72],sd:[.5,.5,-.7]}];
 const BIOME_LEN=520;
 
 const VERSES=['«Los que esperan a Jehová… correrán, y no se cansarán.» — Isaías 40:31','«He peleado la buena batalla, he acabado la carrera, he guardado la fe.» — 2 Timoteo 4:7','«Todo lo puedo en Cristo que me fortalece.» — Filipenses 4:13','«Esfuérzate y sé valiente; no temas.» — Josué 1:9','«Corramos con paciencia la carrera que tenemos por delante.» — Hebreos 12:1','«Prosigo a la meta, al premio del supremo llamamiento.» — Filipenses 3:14','«Lámpara es a mis pies tu palabra, y lumbrera a mi camino.» — Salmo 119:105'];
@@ -213,19 +220,21 @@ const hemi=new THREE.HemisphereLight(0xffffff,0x6a5038,.35);scene.add(hemi);
 const sun=new THREE.DirectionalLight(0xffffff,2);sun.castShadow=true;
 sun.shadow.mapSize.set(MOB?1024:2048,MOB?1024:2048);const SC=sun.shadow.camera;SC.left=-14;SC.right=14;SC.top=14;SC.bottom=-14;SC.near=1;SC.far=90;sun.shadow.bias=-.0006;sun.shadow.normalBias=.03;
 scene.add(sun);scene.add(sun.target);
-function resize(){const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.fov=w<h?84:68;camera.updateProjectionMatrix()}
+const fill=new THREE.DirectionalLight(0xfff1dc,.7);scene.add(fill);scene.add(fill.target);
+function resize(){const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.fov=w<h?76:64;camera.updateProjectionMatrix()}
 addEventListener('resize',resize);resize();
 
 /* sky */
 const skyU={top:{value:new THREE.Color()},hor:{value:new THREE.Color()},bot:{value:new THREE.Color()},sunC:{value:new THREE.Color()},sunDir:{value:new THREE.Vector3(0,.5,-1).normalize()}};
 const skyMat=new THREE.ShaderMaterial({uniforms:skyU,side:THREE.BackSide,depthWrite:false,fog:false,
  vertexShader:'varying vec3 vW;void main(){vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}',
- fragmentShader:'uniform vec3 top,hor,bot,sunC,sunDir;varying vec3 vW;void main(){vec3 d=normalize(vW-cameraPosition);float h=d.y;vec3 c=h>0.?mix(hor,top,pow(clamp(h,0.,1.),.4)):mix(hor,bot,pow(clamp(-h,0.,1.),.35));float s=max(dot(d,normalize(sunDir)),0.);c+=sunC*(pow(s,900.)*6.+pow(s,12.)*.45+pow(s,3.)*.12);gl_FragColor=vec4(c,1.);\n#include <tonemapping_fragment>\n#include <encodings_fragment>\n}'});
+ fragmentShader:'uniform vec3 top,hor,bot,sunC,sunDir;varying vec3 vW;void main(){vec3 d=normalize(vW-cameraPosition);float h=d.y;vec3 c=h>0.?mix(hor,top,smoothstep(0.,.6,pow(clamp(h,0.,1.),.75))):mix(hor,bot,pow(clamp(-h,0.,1.),.35));float s=max(dot(d,normalize(sunDir)),0.);c+=sunC*(pow(s,900.)*6.+pow(s,12.)*.5+pow(s,3.)*.18)*(1.-.3*clamp(h,0.,1.));gl_FragColor=vec4(c,1.);\n#include <tonemapping_fragment>\n#include <encodings_fragment>\n}'});
 const sky=new THREE.Mesh(new THREE.SphereGeometry(600,32,16),skyMat);sky.renderOrder=-1;scene.add(sky);
 const envScene=new THREE.Scene();envScene.add(new THREE.Mesh(new THREE.SphereGeometry(600,32,16),skyMat));
 const pmrem=new THREE.PMREMGenerator(renderer);let envRT=null;
 const caveScene=new THREE.Scene();caveScene.background=new THREE.Color(0x2a1e16);let caveEnv=null;
-const abyss=new THREE.Mesh(new THREE.PlaneGeometry(1600,1600),new THREE.MeshStandardMaterial({color:0x553322,roughness:1}));abyss.rotation.x=-Math.PI/2;abyss.position.y=-70;scene.add(abyss);
+const abyss=new THREE.Mesh(new THREE.PlaneGeometry(1400,1400),new THREE.MeshStandardMaterial({color:0xffffff,roughness:1}));abyss.rotation.x=-Math.PI/2;abyss.position.y=-22;scene.add(abyss);
+const cloudTop=new THREE.Mesh(new THREE.PlaneGeometry(1400,1400),new THREE.MeshStandardMaterial({color:0xffffff,roughness:1,transparent:true,depthWrite:false,opacity:.9}));cloudTop.rotation.x=-Math.PI/2;cloudTop.position.y=-11;scene.add(cloudTop);
 
 /* ================= procedural textures ================= */
 function hsh(x,y,s){let h=(Math.imul(x,374761393)+Math.imul(y,668265263)+Math.imul(s,1442695041))|0;h=Math.imul(h^(h>>>13),1274126177);return((h^(h>>>16))>>>0)/4294967296}
@@ -242,18 +251,21 @@ function genTex(size,fn){
  for(const q of[t,tb]){q.wrapS=q.wrapT=THREE.RepeatWrapping;q.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy())}
  t.encoding=THREE.sRGBEncoding;return{map:t,bump:tb};
 }
-function pathFn(B,seed){const st=B.stone,mc=B.mossC,ma=B.moss;return(u,v,o)=>{
- const rows=4,rv=v*rows,row=Math.floor(rv),fy=rv-row,n=2+(hsh(row,7,seed)*2|0);
- const off=hsh(row,3,seed)*.7,uu=(u+off)%1;let c0=0,c1=1,ci=0;
- for(let i=1;i<=n;i++){const cut=i===n?1:i/n+(hsh(row,i,seed)-.5)*.16;if(uu<cut){c1=cut;ci=i;break}c0=cut}
- const w=(fbm(u,v,24,24,seed+5,2)-.5)*.018;
- const ed=Math.min(uu-c0,c1-uu,fy/rows,(1-fy)/rows)+w;
- const cell=row*7+ci,br=.8+.32*hsh(cell,1,seed),n1=fbm(u,v,8,8,seed+1,4),n2=fbm(u,v,48,48,seed+2,2);
- let k=br*(.62+.55*n1)*(.86+.28*n2);let r=st[0]*k,g=st[1]*k,b=st[2]*k;
- const ck=Math.abs(fbm(u,v,3,3,seed+50,3)-.5)+(fbm(u,v,24,24,seed+51,2)-.5)*.02;if(ck<.0035){r*=.6;g*=.6;b*=.6}
- if(ma>0){const m=fbm(u,v,10,10,seed+80,4),mm=sst(.62-ma*.2,.72-ma*.12,m+(ed<.05?.12:0))*ma;const q=.7+.5*n2;r+=(mc[0]*q-r)*mm;g+=(mc[1]*q-g)*mm;b+=(mc[2]*q-b)*mm}
- let bump=95+120*Math.min(1,Math.max(0,ed-.006)/.03)+n2*40-(ck<.0035?50:0);
- if(ed<.006){r=st[0]*.28;g=st[1]*.27;b=st[2]*.26;bump=25}
+function pathFn(B,seed){const st=B.stone,mc=B.mossC,ma=B.moss,gc=B.grassC||mc,N=6,pts=[];
+ for(let j=0;j<N;j++)for(let i=0;i<N;i++)pts.push([i+.15+.7*hsh(i,j,seed),j+.15+.7*hsh(i,j,seed+9)]);
+ return(u,v,o)=>{
+ const wu=(fbm(u,v,6,6,seed+60,3)-.5)*.35,wv=(fbm(u,v,6,6,seed+61,3)-.5)*.35,px=u*N+wu,py=v*N+wv,ix=Math.floor(px),iy=Math.floor(py);
+ let d1=9,d2=9,id=0;
+ for(let dj=-1;dj<=1;dj++)for(let di=-1;di<=1;di++){const cx=ix+di,cy=iy+dj,mx=((cx%N)+N)%N,my=((cy%N)+N)%N,p=pts[my*N+mx],qx=p[0]+(cx-mx)-px,qy=p[1]+(cy-my)-py,d=Math.sqrt(qx*qx+qy*qy);
+  if(d<d1){d2=d1;d1=d;id=my*N+mx}else if(d<d2)d2=d}
+ const ed=(d2-d1)*.5,n1=fbm(u,v,8,8,seed+1,4),n2=fbm(u,v,48,48,seed+2,2),n3=fbm(u,v,20,20,seed+3,3);
+ const br=.78+.36*hsh(id,1,seed),hue=hsh(id,2,seed)-.5;
+ let k=br*(.66+.5*n1)*(.86+.28*n2)*(.62+.38*sst(0,.14,ed));
+ let r=st[0]*k*(1+hue*.12),g=st[1]*k*(1+hue*.04),b=st[2]*k*(1-hue*.1);
+ const ck=Math.abs(fbm(u,v,3,3,seed+50,3)-.5);const cr=1-sst(.002,.009,ck)*1;if(cr>0){const q=1-cr*.45;r*=q;g*=q;b*=q}
+ if(ma>0){const m=fbm(u,v,10,10,seed+80,4),mm=sst(.62-ma*.12,.74-ma*.08,m+(ed<.08?.15:0))*ma*.8;const q=.7+.5*n2;r+=(mc[0]*q-r)*mm;g+=(mc[1]*q-g)*mm;b+=(mc[2]*q-b)*mm}
+ let bump=60+170*sst(0,.16,ed)+n2*40+n3*25-cr*40;
+ if(ed<.035){const t=ed/.035,gr=fbm(u,v,64,64,seed+90,2);const q=.5+.6*gr;const R0=gc[0]*q,G0=gc[1]*q,B0=gc[2]*q,mx=1-t*t;r+=(R0-r)*mx;g+=(G0-g)*mx;b+=(B0-b)*mx;bump=20+gr*40}
  o[0]=r;o[1]=g;o[2]=b;o[3]=bump}}
 function masonFn(B,seed,dark){const st=B.stone;return(u,v,o)=>{
  const rows=8,rv=v*rows,row=Math.floor(rv),fy=rv-row,cols=3,cu=(u*cols+(row%2)*.5)%cols,ci=Math.floor(cu),fx=cu-ci;
@@ -265,6 +277,20 @@ function masonFn(B,seed,dark){const st=B.stone;return(u,v,o)=>{
  o[0]=r;o[1]=g;o[2]=b;o[3]=bump}}
 function rockFn(c,seed){return(u,v,o)=>{const n=fbm(u,v,6,6,seed,5),s2=fbm(u,v+n*.25,2,20,seed+3,3),n3=fbm(u,v,40,40,seed+7,2);const k=(.45+.75*n)*(.78+.4*s2)*(.85+.3*n3);o[0]=c[0]*k;o[1]=c[1]*k;o[2]=c[2]*k;o[3]=n*200+s2*55}}
 function capFn(c,seed){return(u,v,o)=>{const n=fbm(u,v,8,8,seed,5),n2=fbm(u,v,40,40,seed+4,2);const k=(.6+.55*n)*(.85+.3*n2);o[0]=c[0]*k;o[1]=c[1]*k;o[2]=c[2]*k;o[3]=n2*255}}
+function carveFn(B,seed){const st=B.stone;return(u,v,o)=>{
+ const pl=u>.76,lu=pl?(u-.78)/.22:u/.76,x=lu-.5,y=v-.5,r=Math.sqrt(x*x+y*y)*2,a=Math.atan2(y,x),n1=fbm(u,v,8,8,seed+1,4),n2=fbm(u,v,40,40,seed+2,2);
+ const bev=pl?1:Math.min(lu,1-lu,v,1-v),edge=sst(0,.06,bev);
+ let gro=0;if(r<.86&&!pl){const ph=r*4.2*Math.PI*2-a;gro=Math.pow(Math.abs(Math.cos(ph*.5)),6)*sst(.86,.7,r)*sst(.04,.12,r)}
+ const ring=!pl&&Math.abs(r-.9)<.035?1:0;
+ let k=(.62+.5*n1)*(.86+.28*n2)*(.55+.45*edge)*(1-gro*.42)*(1-ring*.35);
+ let R0=st[0]*k*.96,G0=st[1]*k*.97,B0=st[2]*k;
+ if(B.moss>0){const m=sst(.6,.75,fbm(u,v,5,5,seed+40,4))*B.moss*.7;R0+=(B.mossC[0]*.8-R0)*m;G0+=(B.mossC[1]*.8-G0)*m;B0+=(B.mossC[2]*.8-B0)*m}
+ o[0]=R0;o[1]=G0;o[2]=B0;o[3]=180*edge+n2*40-gro*150-ring*90+40}}
+function grassTex(){const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d');x.lineCap='round';
+ for(let i=0;i<70;i++){const bx=8+Math.random()*112,h=40+Math.random()*82,lean=(Math.random()-.5)*46,w=2+Math.random()*3.2,l=48+Math.random()*30;
+  x.strokeStyle=`hsl(${44+Math.random()*30},${60+Math.random()*25}%,${l*.7}%)`;x.lineWidth=w;x.beginPath();x.moveTo(bx,128);x.quadraticCurveTo(bx+lean*.3,128-h*.6,bx+lean,128-h);x.stroke()}
+ const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;return t}
+function cloudTex(){return genTex(256,(u,v,o)=>{const n=fbm(u,v,4,4,901,5),n2=fbm(u,v,12,12,902,3),k=sst(.35,.75,n*.8+n2*.3);const c=200+k*55;o[0]=c;o[1]=c*.98;o[2]=c*.97;o[3]=k*255})}
 const tick=()=>new Promise(r=>setTimeout(r,0));
 function netTex(){const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d');x.strokeStyle='#d8c8a0';x.lineWidth=3;
  for(let i=-128;i<256;i+=16){x.beginPath();x.moveTo(i,0);x.lineTo(i+128,128);x.stroke();x.beginPath();x.moveTo(i+128,0);x.lineTo(i,128);x.stroke()}
@@ -288,7 +314,8 @@ async function buildAssets(prog){
  T.robe=genTex(256,(u,v,o)=>{const w=(Math.sin(u*Math.PI*256)*Math.sin(v*Math.PI*256))*.5+.5,n=fbm(u,v,4,4,61,4),fd=Math.sin((u+(fbm(u,v,3,3,62,3)-.5)*.12)*Math.PI*2*9)*.5+.5;const k=165+fd*60+w*16+n*28;o[0]=k;o[1]=k*.98;o[2]=k*.95;o[3]=fd*200+w*40});
  T.hair=genTex(256,(u,v,o)=>{const s=fbm(u,v,96,6,71,3),n=fbm(u,v,8,8,72,3);const k=130+s*110+n*25;o[0]=k;o[1]=k;o[2]=k;o[3]=s*255});
  T.skin=genTex(256,(u,v,o)=>{const n=fbm(u,v,64,64,81,3),m=fbm(u,v,6,6,82,3);const k=228+n*18+m*9;o[0]=k;o[1]=k*.975;o[2]=k*.955;o[3]=n*255});
- T.frond=frondTex();
+ T.cape=genTex(256,(u,v,o)=>{const w=(Math.sin(u*Math.PI*256)*Math.sin(v*Math.PI*256))*.5+.5,n=fbm(u,v,4,4,63,4),fd=Math.sin((u+(fbm(u,v,3,3,64,3)-.5)*.1)*Math.PI*2*5)*.5+.5;const bd=(v>.05&&v<.09)||(v>.13&&v<.15)||u<.035||u>.965,bl=(v>.095&&v<.125);let k=170+fd*45+w*16+n*28;if(bd)k*=.45;if(bl)k=Math.min(255,k*1.35);o[0]=k;o[1]=k*.97;o[2]=k*.93;o[3]=fd*180+w*40+(bd?-60:0)});
+ T.frond=frondTex();T.grass=grassTex();T.cloud=cloudTex();
  T.flame=radTex([[0,'rgba(255,255,230,1)'],[.25,'rgba(255,200,80,.95)'],[.55,'rgba(255,110,20,.55)'],[1,'rgba(255,60,0,0)']]);
  T.glow=radTex([[0,'rgba(255,255,255,1)'],[.4,'rgba(255,255,255,.45)'],[1,'rgba(255,255,255,0)']]);
  T.smoke=radTex([[0,'rgba(60,50,50,.8)'],[.6,'rgba(60,50,50,.35)'],[1,'rgba(60,50,50,0)']]);
@@ -313,8 +340,8 @@ async function buildAssets(prog){
  T.lake=T.water.map.clone();T.lake.needsUpdate=true;T.lake.repeat.set(40,40);
  M.lake=stdMat({color:0x5aa2d6,map:T.lake,roughness:.1,metalness:.15,emissive:0x0a2638});
  for(let i=0;i<BIOMES.length;i++){const B=BIOMES[i],sd=100+i*13;
-  const pt=genTex(MOB?384:512,pathFn(B,sd)),wt=genTex(256,masonFn(B,sd+1,.92)),rt=genTex(256,rockFn(B.rock,sd+2)),ct=genTex(128,capFn(B.cap,sd+3));
-  BM[i]={path:stdMat({map:pt.map,bumpMap:pt.bump,bumpScale:.045,roughness:.92}),wall:stdMat({map:wt.map,bumpMap:wt.bump,bumpScale:.05}),rock:stdMat({map:rt.map,bumpMap:rt.bump,bumpScale:.08,roughness:.96}),cap:stdMat({map:ct.map,bumpMap:ct.bump,bumpScale:.05,roughness:1})};
+  const pt=genTex(512,pathFn(B,sd)),kt=genTex(MOB?128:256,carveFn(B,sd+5)),wt=genTex(256,masonFn(B,sd+1,.92)),rt=genTex(256,rockFn(B.rock,sd+2)),ct=genTex(128,capFn(B.cap,sd+3));
+  BM[i]={path:stdMat({map:pt.map,bumpMap:pt.bump,bumpScale:.045,roughness:.92}),wall:stdMat({map:wt.map,bumpMap:wt.bump,bumpScale:.05}),rock:stdMat({map:rt.map,bumpMap:rt.bump,bumpScale:.08,roughness:.96}),cap:stdMat({map:ct.map,bumpMap:ct.bump,bumpScale:.05,roughness:1}),carve:stdMat({map:kt.map,bumpMap:kt.bump,bumpScale:.06,roughness:.9}),grass:stdMat({map:T.grass,color:new THREE.Color().setRGB(...B.grassC.map(c=>Math.min(1,c/170))),alphaTest:.5,side:THREE.DoubleSide,roughness:.85})};
   await p('Región: '+B.name)}
  buildGeos();await p('Listo');
 }
@@ -331,6 +358,7 @@ class Bld{constructor(){this.it=new Map()}
 function n3(x,y,z,s){return fbm((x*.31+z*.17+50)/64,(y*.31-z*.11+50)/64,64,64,s,4)}
 function rockGeo(seed,det,amp){const g=new THREE.IcosahedronGeometry(1,det),p=g.attributes.position;for(let i=0;i<p.count;i++){_v.fromBufferAttribute(p,i);const d=1+(n3(_v.x*3,_v.y*3,_v.z*3,seed)-.5)*amp;_v.multiplyScalar(d);p.setXYZ(i,_v.x,_v.y,_v.z)}g.computeVertexNormals();return g}
 function cliffGeo(seed){const g=new THREE.CylinderGeometry(1,1.12,1,12,10),p=g.attributes.position;for(let i=0;i<p.count;i++){_v.fromBufferAttribute(p,i);const a=Math.atan2(_v.z,_v.x),d=1+(n3(Math.cos(a)*4,_v.y*9,Math.sin(a)*4,seed)-.5)*.55;p.setXYZ(i,_v.x*d,_v.y,_v.z*d)}g.computeVertexNormals();return g}
+function carveBox(sx,sy,sz){const g=new THREE.BoxGeometry(sx,sy,sz),uv=g.attributes.uv;for(let f=0;f<6;f++)for(let i=0;i<4;i++){const k=f*4+i,u=uv.getX(k);uv.setX(k,f>=2?.79+u*.2:u*.76)}return g}
 function lathe(pts,seg){return new THREE.LatheGeometry(pts.map(p=>new THREE.Vector2(p[0],p[1])),seg||16)}
 function buildGeos(){
  G.rocks=[0,1,2,3].map(i=>rockGeo(200+i*7,2,.55));G.blob=[0,1,2].map(i=>rockGeo(300+i*5,1,.5));
@@ -342,7 +370,7 @@ function buildGeos(){
  G.capital=lathe([[.36,0],[.42,.15],[.6,.4],[.62,.45],[0,.46]],14);
  G.coin=lathe([[0,-.06],[.34,-.06],[.4,-.035],[.4,.035],[.34,.06],[0,.06]],20);G.coin.rotateX(Math.PI/2);
  const f=new THREE.PlaneGeometry(3.4,.95,8,1);f.translate(1.7,0,0);f.rotateX(-Math.PI/2);const fp=f.attributes.position;for(let i=0;i<fp.count;i++){const x=fp.getX(i);fp.setY(i,fp.getY(i)-Math.pow(x/3.4,2)*1.4)}f.computeVertexNormals();G.frond=f;
- G.fall=new THREE.PlaneGeometry(1,1,1,1);
+ G.fall=new THREE.PlaneGeometry(1,1,1,1);G.tuft=new THREE.PlaneGeometry(1,1);G.tuft.translate(0,.48,0);
  G.cone=new THREE.ConeGeometry(.5,1,10);
  G.hull=new THREE.SphereGeometry(1,24,10,0,Math.PI*2,Math.PI/2,Math.PI/2);
  G.rim=new THREE.TorusGeometry(1,.05,6,40);G.rim.rotateX(Math.PI/2);
@@ -427,6 +455,12 @@ function makeHuman(C){
   const kn=new THREE.Group();kn.position.y=-.43;hp.add(kn);ms(H.knee,skin,kn,0,0,-.008,1,1,1);ms(H.shin,skin,kn,0,0,0,1+mu*.12,1,1+mu*.12);
   const an=new THREE.Group();an.position.y=-.42;kn.add(an);ms(H.foot,skin,an,0,-.03,-.055,1.15,.75,1);ms(H.sole,leather,an,0,-.064,-.05);ms(H.strap,leather,an,0,-.035,-.1);ms(H.strap,leather,an,0,-.02,-.01);ms(H.strap,leather,an,0,.02,.0,.9,1,1);
   P['hip'+k]=hp;P['knee'+k]=kn;P['an'+k]=an}
+ if(C.pack){const lt=stdMat({color:0x6e4529,map:T.bark.map,bumpMap:T.bark.bump,bumpScale:.004,roughness:.62}),cv=clothMat(0x9a8458),strapG=new THREE.BoxGeometry(.045,1,.016);
+  if(!C.cape){ms(H.bag,cv,to,0,.36,.225,1.75,1.8,1.5);ms(H.bag,lt,to,0,.45,.245,1.8,.55,1.55);ms(H.knob,M.bronze,to,0,.41,.3,.8,.8,.5);ms(G.cyl8,clothMat(0x7a3a2a),to,0,.56,.21,.13,.36,.13,0,0,Math.PI/2);
+   for(const sd of[-1,1]){ms(strapG,lt,to,sd*.095,.37,-.172,1,.42,1,-.05,0,sd*.06);ms(strapG,lt,to,sd*.1,.585,.03,1,.36,1.2,Math.PI/2)}}
+  else{ms(H.bag,lt,to,.255,.02,.02,1.2,1.3,1.6,0,0,-.08);ms(H.bag,lt,to,.262,.09,.02,1.25,.4,1.65,0,0,-.08);ms(H.knob,M.bronze,to,.31,.06,.02,.5,.8,.8);ms(strapG,lt,to,.03,.3,-.172,1,.72,1,-.06,0,-.6)}
+  ms(H.belt,lt,to,0,.035,0,1.24,.88,.8,Math.PI/2);ms(H.bag,lt,to,-.2,.02,-.08,.7,.7,.9,0,.5,0);
+  for(const k of['L','R'])ms(H.band,lt,P['el'+k],0,-.19,0,.33,.33,1.6,Math.PI/2)}
  if(C.item==='staff')ms(H.staff,stdMat({color:0x6a4426,map:T.bark.map,roughness:.8}),P.wrR,0,-.06,-.02);
  if(C.item==='sling')ms(H.bag,leather,to,.24,-.03,.06);
  if(C.item==='spear'){ms(H.spear,stdMat({color:0x6a4426}),P.wrR,0,-.06,-.02);ms(H.tip,M.bronze,P.wrR,0,1.18,-.02);ms(H.disc,stdMat({color:0x8a5a2a,map:T.bark.map,roughness:.7}),P.elL,-.07,-.18,0,1,1,1,0,0,Math.PI/2);ms(H.boss,M.bronze,P.elL,-.09,-.18,0,1,1,.5,0,0,Math.PI/2)}
@@ -437,7 +471,7 @@ function makeHuman(C){
  if(C.dove){const dm=stdMat({color:0xf7f5f0,roughness:.6}),dg=new THREE.Group();dg.position.set(-.21,.6,.03);to.add(dg);P.dove=dg;
   ms(G.sph,dm,dg,0,0,0,.09,.08,.16);ms(G.sph,dm,dg,0,.05,-.07,.056,.056,.056);ms(H.tip,stdMat({color:0xe08a3a}),dg,0,.045,-.105,.2,.12,.2,-Math.PI/2);
   for(const sd of[-1,1]){ms(G.sph,dm,dg,sd*.04,.012,.01,.03,.06,.13,0,0,sd*.35);ms(H.iris,irisM,dg,sd*.02,.06,-.085)}ms(H.sole,dm,dg,0,0,.1,.5,1,.35,-.3)}
- if(C.cape){const cg=new THREE.PlaneGeometry(.5,1,6,14);cg.translate(0,-.5,0);const cm=new THREE.Mesh(cg,clothMat(C.cape));cm.position.set(0,.56,.15);cm.castShadow=true;to.add(cm);P.cape=cm;P.capeBase=Float32Array.from(cg.attributes.position.array);P.capeF=.06;if(C.long)cg.scale(1,1.25,1),P.capeBase=Float32Array.from(cg.attributes.position.array)}
+ if(C.cape){const cg=new THREE.PlaneGeometry(.46,1,8,14);cg.translate(0,-.5,0);const cmat=clothMat(C.cape);cmat.map=T.cape.map;cmat.bumpMap=T.cape.bump;const cm=new THREE.Mesh(cg,cmat);cm.position.set(0,.56,.15);cm.castShadow=true;to.add(cm);P.cape=cm;P.capeBase=Float32Array.from(cg.attributes.position.array);P.capeF=.06;if(C.long)cg.scale(1,1.25,1),P.capeBase=Float32Array.from(cg.attributes.position.array)}
  return P;
 }
 function pose(P,mode,ph,dt,t){
@@ -462,7 +496,7 @@ function pose(P,mode,ph,dt,t){
  if(mode==='boat'||mode==='bduck'){P.skirt.scale.set(1.12,.9,1.3);P.skirt.rotation.x=1.05}
  if(P.cape){const fl=mode==='boat'?.25:mode==='run'?.6:mode==='jump'||mode==='boost'?.85:mode==='slide'?.15:.05;P.capeF+=(fl-P.capeF)*Math.min(1,dt*4);
   const g=P.cape.geometry,p=g.attributes.position,b=P.capeBase,F=P.capeF;
-  for(let i=0;i<p.count;i++){const x=b[i*3],y=b[i*3+1],k=-y;p.setXYZ(i,x*(1+k*.3),y*(1-F*.22*k),Math.pow(k,1.25)*F*.95+.03*k+Math.sin(t*(4+F*9)+k*5+x*6)*.03*k*(.4+F))}
+  for(let i=0;i<p.count;i++){const x=b[i*3],y=b[i*3+1],k=-y;p.setXYZ(i,x*(1+k*.3),y*(1-F*.22*k),Math.pow(k,1.25)*F*.95+.03*k-x*x*2.4*(1-k*.45)+Math.sin(t*(4+F*9)+k*5+x*6)*.03*k*(.4+F))}
   p.needsUpdate=true;g.computeVertexNormals()}
 }
 
@@ -532,7 +566,8 @@ function floorPiece(seg,bm,nb,a,b,lanes){
   nb.box(bm.wall,w+.5,.45,len+.04,xc,-1.55,-c,3.2);
   nb.box(bm.wall,w-.2,36,len,xc,-19.7,-c,4)}
  const L=seg.L,tS=seg.turn==='R'?1:-1;
- for(const sd of[-1,1]){if(!lanes.includes(sd<0?0:2))continue;const end=sd===tS?Math.min(b,L-3.3):b;for(let t=a+.05;t<end-.2;){const l=Math.min(R(1,1.9),end-t);if(Math.random()>.06){const h=R(.28,.46);nb.box(bm.wall,.55,h,l-.06,sd*3.45,h/2-.02,-(t+l/2),1.2,R(-.04,.04),R(-.03,.03),R(-.03,.03))}t+=l}}
+ for(const sd of[-1,1]){if(!lanes.includes(sd<0?0:2))continue;const end=sd===tS?Math.min(b,L-3.3):b;for(let t=a+.05;t<end-.2;){const l=Math.min(R(1.3,2),end-t);if(l>.5&&Math.random()>.05){const h=R(.5,.78);nb.add(carveBox(.8,h,l-.08),bm.carve,sd*3.62,h/2-.05,-(t+l/2),R(-.03,.03),R(-.04,.04),R(-.03,.03),1,1,1,true);if(Math.random()<.45)nb.add(pick(G.rocks),bm.rock,sd*R(3.1,3.3),.05,-(t+R(0,l)),R(0,3),R(0,3),0,R(.12,.22),R(.1,.16),R(.12,.22))}t+=l}
+  if(seg.gb&&seg.mode!=='cave')for(let t=a+.2;t<end-.3;t+=R(.3,.75)){const sc=R(.28,.55),ry=R(0,3),x=sd*R(2.95,3.35);seg.gb.add(G.tuft,bm.grass,x,0,-t,0,ry,0,sc*1.1,sc,sc);seg.gb.add(G.tuft,bm.grass,x,0,-t,0,ry+1.57,0,sc*1.1,sc,sc)}}
 }
 function newSeg(first){
  const L=first?110:RI(66,120);
@@ -541,7 +576,7 @@ function newSeg(first){
  let mode='path';if(!first){if(B.boatAll)mode='boat';else{const r=Math.random();if(r<(B.cave||0))mode='cave';else if(r<(B.cave||0)+(B.boat||0))mode='boat'}}
  const g=new THREE.Group();g.position.set(genP.x,0,genP.z);g.rotation.y=-genH*Math.PI/2;scene.add(g);
  const seg={g,P:{x:genP.x,z:genP.z},h:genH,L,turn,biome:bi,obs:[],coins:[],pows:[],flames:[],prev:genPrev,mode,prevMode:genPrevMode};
- const diff=Math.min(1,genDist/5000),feats=[],nb=new Bld(),fb=new Bld();
+ const diff=Math.min(1,genDist/5000),feats=[],nb=new Bld(),fb=new Bld();seg.gb=new Bld();
  const coinAt=(s,l,y)=>seg.coins.push({s,x:(l-1)*LW,y,got:0});
  for(let s=first?40:16;s<L-16;){
   const nx=s+R(18-7*diff,26-9*diff),w=[3,1+2*diff,2,2,2,.7+diff,1.1+diff];let r=Math.random()*w.reduce((a,b)=>a+b),k=0;while(r>w[k]){r-=w[k];k++}
@@ -595,7 +630,7 @@ function newSeg(first){
    else if(S==='jerusalem'&&i===0){const x=sd*R(70,110),y=-2;fb.box(M.white,34,24,24,x,y,-s,8);fb.box(M.gold,36,2,26,x,y+13,-s,4);fb.add(G.sph,M.gold,x,y+14,-s,0,0,0,12,10,12)}
    else if(S==='jordan'||S==='jericho'){const z=R(60,100);fb.add(G.cliffs[i],bm.rock,sd*R(130,200),-70+z/2,-s,0,R(0,6),0,z*.5,z,z*.5)}}
  }
- nb.build(g,true,true);fb.build(g,false,false);
+ nb.build(g,true,true);fb.build(g,false,false);seg.gb.build(g,false,true);seg.gb=null;
  if(seg.coins.length){const im=new THREE.InstancedMesh(G.coin,M.coin,seg.coins.length);im.castShadow=true;seg.coins.forEach((c,i)=>{_m.compose(_v.set(c.x,c.y,-c.s),_q.setFromEuler(_e.set(0,c.s,0)),_s.set(1,1,1));im.setMatrixAt(i,_m)});g.add(im);seg.cm=im}
  genP={x:genP.x+DIRS[genH][0]*L,z:genP.z+DIRS[genH][1]*L};genH=(genH+(turn==='R'?1:3))%4;genDist+=L;genPrev=turn;genPrevMode=mode;
  segs.push(seg);
@@ -612,7 +647,7 @@ function pow(seg,s,l,type){
 const pl=new THREE.Group();scene.add(pl);let hero=null,soldiers=[];
 const bubble=new THREE.Mesh(new THREE.SphereGeometry(1,20,14),new THREE.MeshStandardMaterial({color:0x6aa8ff,transparent:true,opacity:.22,emissive:0x2a5aff,emissiveIntensity:.6,depthWrite:false}));bubble.scale.set(.85,1.1,.85);bubble.position.y=1;pl.add(bubble);
 const aura=new THREE.Group();pl.add(aura);
-function buildHero(){if(hero)pl.remove(hero.root);hero=makeHuman(CHARS.find(c=>c.id===charId)||CHARS[0]);pl.add(hero.root)}
+function buildHero(){if(hero)pl.remove(hero.root);hero=makeHuman(Object.assign({pack:true},CHARS.find(c=>c.id===charId)||CHARS[0]));pl.add(hero.root)}
 const dust=[];let dustGeo,dptsM=null,lake=null,boat=null;
 const torch=new THREE.PointLight(0xffa860,0,20,1.3);scene.add(torch);
 const caveFogC=new THREE.Color(0x140e0a),caveHemiC=new THREE.Color(0x6a4a30);let caveK=0,hemiB=.35,curMode='path';
@@ -631,7 +666,7 @@ function setBiome(i,now){const B=BIOMES[i];tTop.set(B.top);tHor.set(B.hor);tBot.
  if(now){cTop.copy(tTop);cHor.copy(tHor);cBot.copy(tBot);cSun.copy(tSun);sunD.copy(tSunD);sunI=tSunI;fogD=tFog}envDirty=true}
 function applySky(dt){const k=Math.min(1,dt*.8);cTop.lerp(tTop,k);cHor.lerp(tHor,k);cBot.lerp(tBot,k);cSun.lerp(tSun,k);sunD.lerp(tSunD,k).normalize();sunI+=(tSunI-sunI)*k;fogD+=(tFog-fogD)*k;
  skyU.top.value.copy(cTop);skyU.hor.value.copy(cHor);skyU.bot.value.copy(cBot);skyU.sunC.value.copy(cSun);skyU.sunDir.value.copy(sunD);
- scene.fog.color.copy(cHor);scene.fog.density=fogD;sun.color.copy(cSun);sun.intensity=sunI;hemi.color.copy(cTop).lerp(cHor,.5);hemi.groundColor.copy(cBot);abyss.material.color.copy(cBot).multiplyScalar(.6)}
+ scene.fog.color.copy(cHor);scene.fog.density=fogD;sun.color.copy(cSun);sun.intensity=sunI;hemi.color.copy(cTop).lerp(cHor,.5);hemi.groundColor.copy(cBot);abyss.material.color.copy(cHor).lerp(cSun,.35).multiplyScalar(.95);cloudTop.material.color.copy(cHor).lerp(new THREE.Color(1,1,1),.35)}
 function updEnv(dt,force){envT-=dt;if(force||(envDirty&&envT<=0)){envT=1.5;if(Math.abs(cHor.r-tHor.r)+Math.abs(cHor.g-tHor.g)+Math.abs(cHor.b-tHor.b)<.01)envDirty=false;const rt=pmrem.fromScene(envScene,0,.1,1000);if(envRT)envRT.dispose();envRT=rt;scene.environment=rt.texture}}
 function freeSeg(sg){scene.remove(sg.g);sg.g.traverse(m=>{if(m.userData.own)m.geometry.dispose()})}
 function resetWorld(){
@@ -810,9 +845,9 @@ function animate(dt,t){
  hemi.intensity=hemiB*(1-caveK*.55);
  if(caveK>.002){sun.intensity*=1-caveK*.93;scene.fog.color.lerp(caveFogC,caveK);scene.fog.density=fogD+(.028-fogD)*caveK;hemi.color.lerp(caveHemiC,caveK);hemi.groundColor.lerp(caveFogC,caveK)}
  if(envRT&&caveEnv){const we=caveK>.5?caveEnv.texture:envRT.texture;if(scene.environment!==we)scene.environment=we}
- torch.intensity=caveK*1.7;torch.position.set(pl.position.x+fx*1.5,Math.max(y,0)+2.4,pl.position.z+fz*1.5);renderer.toneMappingExposure=1+caveK*.12;
+ torch.intensity=caveK*1.7;fill.intensity=.7*(1-caveK*.6);fill.position.set(camera.position.x,camera.position.y+3,camera.position.z);fill.target.position.copy(pl.position);torch.position.set(pl.position.x+fx*1.5,Math.max(y,0)+2.4,pl.position.z+fz*1.5);renderer.toneMappingExposure=1+caveK*.12;
  if(lake){lake.visible=segs.slice(Math.max(0,cur-1),cur+4).some(q=>BIOMES[q.biome].deco==='galilee');if(lake.visible){lake.position.x=Math.round(pl.position.x/22.5)*22.5;lake.position.z=Math.round(pl.position.z/22.5)*22.5}}
- sky.position.copy(camera.position);abyss.position.x=pl.position.x;abyss.position.z=pl.position.z;
+ sky.position.copy(camera.position);abyss.position.x=Math.round(pl.position.x/70)*70;abyss.position.z=Math.round(pl.position.z/70)*70;cloudTop.position.x=abyss.position.x;cloudTop.position.z=abyss.position.z;if(abyss.material.map){abyss.material.map.offset.set((t*.002)%1,(t*.001)%1);cloudTop.material.map.offset.set((t*.005)%1,(t*.003)%1);cloudTop.material.alphaMap.offset.copy(cloudTop.material.map.offset)}
  sun.position.set(pl.position.x+sunD.x*45,Math.max(8,sunD.y*45),pl.position.z+sunD.z*45);sun.target.position.copy(pl.position);
  T.water.map.offset.set((t*.02)%1,(t*.05)%1);T.lake.offset.set((t*.008)%1,(t*.02)%1);T.fall.map.offset.y=(t*1.4)%1;
  if(flashV>0)flashV=Math.max(0,flashV-dt*2.2);$('flash').style.opacity=flashV;
@@ -821,7 +856,7 @@ function animate(dt,t){
   tmp.set(pl.position.x+fx*3.6+rx*(sw2*.6+o),1.75,pl.position.z+fz*3.6+rz*(sw2*.6+o));camPos.lerp(tmp,Math.min(1,dt*3));
   tmp.set(pl.position.x+rx*lo,land?1.25:-.55,pl.position.z+rz*lo);camLook.lerp(tmp,Math.min(1,dt*3))}
  else if(state==='dying'||state==='quiz'||state==='over'){const fy2=cause==='fall';tmp.set(pl.position.x+rx*4.2-fx*2.2,(fy2?2:by)+2.6,pl.position.z+rz*4.2-fz*2.2);camPos.lerp(tmp,Math.min(1,dt*2.5));tmp.set(pl.position.x-fx*1.6,(fy2?Math.max(y,-6):by)+.7,pl.position.z-fz*1.6);camLook.lerp(tmp,Math.min(1,dt*3))}
- else{const cx=pl.position.x-rx*laneX*.35,cz=pl.position.z-rz*laneX*.35;tmp.set(cx-fx*4.9,by*.6+3.05,cz-fz*4.9);camPos.lerp(tmp,Math.min(1,dt*10));tmp.set(cx+fx*5,by*.5+.9,cz+fz*5);camLook.lerp(tmp,Math.min(1,dt*12))}
+ else{const cx=pl.position.x-rx*laneX*.35,cz=pl.position.z-rz*laneX*.35;tmp.set(cx-fx*3.9,by*.6+2.6,cz-fz*3.9);camPos.lerp(tmp,Math.min(1,dt*10));tmp.set(cx+fx*6,by*.5+1.1,cz+fz*6);camLook.lerp(tmp,Math.min(1,dt*12))}
  camera.position.copy(camPos);camera.position.x+=R(-sh,sh);camera.position.y+=R(-sh,sh);camera.lookAt(camLook);
 }
 function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,(now-last)/1000);last=now;
@@ -838,6 +873,7 @@ function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,(now-last
  dustGeo=new THREE.BufferGeometry();dustGeo.setAttribute('position',new THREE.BufferAttribute(new Float32Array(60*3),3));for(let i=0;i<60;i++)dust.push({life:0,p:new THREE.Vector3(0,-999,0),v:new THREE.Vector3()});
  dptsM=new THREE.PointsMaterial({map:T.glow,color:0xd8c0a0,size:.5,transparent:true,opacity:.5,depthWrite:false});const dpts=new THREE.Points(dustGeo,dptsM);dpts.frustumCulled=false;scene.add(dpts);
  lake=new THREE.Mesh(new THREE.PlaneGeometry(900,900),M.lake);lake.rotation.x=-Math.PI/2;lake.position.y=-.28;lake.receiveShadow=true;lake.visible=false;scene.add(lake);
+ {const a=T.cloud.map.clone(),b=T.cloud.map.clone(),am=T.cloud.bump.clone();for(const q of[a,b,am]){q.needsUpdate=true;q.repeat.set(20,20)}abyss.material.map=a;abyss.material.bumpMap=T.cloud.bump;abyss.material.bumpScale=2;abyss.material.needsUpdate=true;cloudTop.material.map=b;cloudTop.material.alphaMap=am;cloudTop.material.needsUpdate=true;}
  boat=makeBoat();pl.add(boat);caveEnv=pmrem.fromScene(caveScene,0,.1,10);
  soldiers=[0,1,2].map(()=>{const P=makeHuman(SOLDIER);scene.add(P.root);return P});
  resetWorld();buildHero();renderChars();sndLabel();updEnv(0,true);
